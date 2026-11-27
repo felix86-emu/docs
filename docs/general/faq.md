@@ -54,6 +54,7 @@ Reasons:
 - There are many ways of vendoring felix86. For example, it can be installed with a SquashFS rootfs that gets mounted at boot time. These are decisions best fit to distro maintainers
 
 Additionally, we care a lot about our script's security practices:
+
 - Builds are [signed in the felix86 CI](https://github.com/OFFTKP/felix86/blob/4cde5beb0e72a58f092ab567efeaba520d1b8e54/.github/workflows/build.yml#L256-L273). The installer checks that the builds are signed with keys hardcoded in the script
 - The installer separately [cross-checks that the builds provided by the installer script are built by the GitHub CI](https://github.com/felix86-emu/install/blob/e06493090144a555f8d6a2c6d1cff63667d701af/index.html#L217-L229)
 - We hash other things downloaded from the felix86 CDN, such as the rootfs tarballs, with hashes hosted on GitHub CDN
