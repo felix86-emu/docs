@@ -18,7 +18,7 @@ Yes, or ones in $HOME if `FELIX86_MOUNT_HOME` is enabled, which it is by default
 
 ## How can I change my rootfs?
 
-As with most configurations, there's two options:
+As with most configurations, there are two options:
 
 - Set the `rootfs` option in the config file
     * Can be done using `sudo felix86 --set-config general.rootfs=/path/to/rootfs`
@@ -33,9 +33,39 @@ While applications that `chroot`/`pivot_root` are rare, `bwrap` which is used by
 
 Additionally, we think that isolation of the x86 and RISC-V environments is neat, especially features such as being able to update your x86 rootfs via `apt` or similar, without risk of changing stuff in your host system. Without a rootfs, this is harder to do as you need to ensure the x86 binaries get installed in a different directory to not mess with your host binaries.
 
-There's ways to use felix86 [without a rootfs](../users/no-rootfs.md).
+There are ways to use felix86 [without a rootfs](../users/no-rootfs.md).
 
 [^1]: That being said, felix86 is not a security application. Only run applications you trust, not malware. Escapes are possible.
+
+# Why do you use an installer script instead of Flatpak, AppImages, `apt`, `pacman`, etc.
+
+TLDR: AppImage/Flatpak is likely forever off-the-table. Package managers are best fit to third-party maintainers.
+
+Reasons:
+
+- AppImages run setuid executables like `fusermount3`. Some guest programs may do stuff like set `PR_SET_NO_NEW_PRIVS` which would make the AppImage itself fail to load. We already install our own glibc fork and there are few libraries we depend on, so other benefits of AppImages are minimal. Also there are startup time concerns
+- Flatpak doesn't allow for registering binfmt_misc interpreters, the sandboxing gets in the way of felix86 and thunking
+- Flathub [doesn't build for RISC-V](https://github.com/flathub/flathub/issues/4378)
+- `apt` without PPAs needs an Ubuntu developer to sponsor and maintain the package, PPAs themselves are way clunkier than just `apt install felix86` so we don't like them
+    - If an Ubuntu developer is willing to maintain felix86, we'd be more than happy to help. There hasn't been one thus far, and we need a way to vendor felix86, so install scripts are an easy solution to provide felix86 to a variety of distros and speed-up our progress
+- Arch has no official RISC-V support
+- Uploading multiple 3+ GiB rootfs tarballs to repositories would probably not be well received
+- Maintaining a bunch of packages in the 400 different Linux repos is quite annoying
+- There are many ways of vendoring felix86. For example, it can be installed with a SquashFS rootfs that gets mounted at boot time. These are decisions best fit to distro maintainers
+
+Additionally, we care a lot about our script's security practices:
+- Builds are [signed in the felix86 CI](https://github.com/OFFTKP/felix86/blob/4cde5beb0e72a58f092ab567efeaba520d1b8e54/.github/workflows/build.yml#L256-L273). The installer checks that the builds are signed with keys hardcoded in the script
+- The installer separately [cross-checks that the builds provided by the installer script are built by the GitHub CI](https://github.com/felix86-emu/install/blob/e06493090144a555f8d6a2c6d1cff63667d701af/index.html#L217-L229)
+- We hash other things downloaded from the felix86 CDN, such as the rootfs tarballs, with hashes hosted on GitHub CDN
+
+Installer scripts are a widely used practice by many big companies, such as [Google](https://cloud.google.com/sdk/docs/downloads-interactive), [Microsoft](https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-install-script) or [Meta](https://x.com/finkd/status/2094500475710099945).
+
+You can read our script before running it:
+```bash
+curl -fsSL https://install.felix86.com | less
+```
+and it is hosted from the [felix86-emu/install](https://github.com/felix86-emu/install) repository.
+
 
 # Why does the installer script install a custom glibc fork?
 
