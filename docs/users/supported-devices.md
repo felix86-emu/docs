@@ -2,14 +2,17 @@
 title: Supported devices
 ---
 
-Felix86 requires `rv64gv_zba_zbb_zbs` to work. RVA23 supports all of these extensions, so boards with RVA23 such as future SpacemiT K3 boards will be supported.
+Felix86 requires `rv64gv_zba_zbb_zbs` to work. RVA23 supports all of these extensions, so boards with RVA23 are supported.
 
 SpacemiT K1 boards are also supported.
 
 Some examples:
 
-- Banana Pi F3 (has mPCIe slot)
-- Milk-V Jupiter (has PCIe slot)
+- DC-ROMA III
+- SpacemiT K3 Pico-ITX
+- Milk-V Jupiter II
+- Banana Pi F3
+- Milk-V Jupiter
 - DC-ROMA II
 - Muse Pi Pro
 - Orange Pi RV2
