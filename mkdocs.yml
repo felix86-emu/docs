@@ -1,8 +1,8 @@
 site_name: felix86 Documentation
 site_url: https://felix86.com/docs
 
-repo_url: https://github.com/OFFTKP/felix86
-repo_name: OFFTKP/felix86
+repo_url: https://github.com/felix86-emu/felix86
+repo_name: felix86-emu/felix86
 
 nav:
   - Home: index.md

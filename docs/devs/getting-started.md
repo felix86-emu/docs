@@ -14,7 +14,7 @@ Join [our discord server](https://discord.felix86.com) to ask development questi
 
 ## Good first issues
 
-There's a `good-first-issues` label on [our issue tracker](https://github.com/OFFTKP/felix86/issues) which contains easy bugs or feature requests for first time contributors.
+There's a `good-first-issues` label on [our issue tracker](https://github.com/felix86-emu/felix86/issues) which contains easy bugs or feature requests for first time contributors.
 
 ## Instruction optimizations
 
