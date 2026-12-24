@@ -11,6 +11,7 @@ Enter a privileged shell and install via `apt`:
 sudo felix86 --shell
 
 # From inside the felix86 shell
+apt update
 apt install steam
 
 # Exit the privileged shell when we are done installing
