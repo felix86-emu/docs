@@ -22,6 +22,11 @@ exit
 
 Enter `felix86 --shell` and run as `steam`. Or as a one-liner: `felix86 --shell="steam"`.
 
+Thunks are recommended for a smoother experience, particularly in Big Picture Mode. Enable them for `steamwebhelper`:
+```bash
+echo -e '["steamwebhelper"]\nGeneral.enabled_thunks = "vk,wl,glx"' > ~/.config/felix86/profiles/executables/steamwebhelper.toml
+```
+
 You may also want to make the desktop entry work, this command will make it run with felix86:
 ```sh
 sed -i -E 's/^Exec=(.*)$/Exec=felix86 --shell="\1"/' ~/Desktop/steam.desktop
