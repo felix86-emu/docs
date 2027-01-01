@@ -43,4 +43,4 @@ Many times the host `strace` is useful when chasing bugs in the emulator itself,
 
 ## Profiling games
 
-You can make felix86 emit metadata for `perf` using `FELIX86_PERF_BLOCKS=1`.
+See [Profiling](./profiling.md).

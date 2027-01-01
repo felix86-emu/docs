@@ -7,7 +7,7 @@ Some of these terms have specific meanings for felix86 that may not carry over t
 #### A
 * **Address cache**: A faster guest-to-host translation method that is implemented in RISC-V assembly. The following pseudocode explains how it works:
     ```c++
-    Translation trans = address_cache[guest_address & 0xFFFF];
+    Translation trans = address_cache[guest_address & 0x1FFFF];
     if (trans.guest_address == guest_address) {
         return trans.host_address;
     } else {
@@ -45,7 +45,7 @@ Some of these terms have specific meanings for felix86 that may not carry over t
 * **MMX**: Older and less frequently used way to do SIMD in x86, replaced by SSE. Uses the same registers as x87 registers. Rarely used but we need to emulate it regardless.
 
 #### P
-* **Profiles**: A way to fully or partially override a specific set of configurations in felix86. Set using the `FELIX86_PROFILE` environment variable as a path to a configuration file.
+* **Profiles**: A way to fully or partially override a specific set of configurations in felix86. Set using the `FELIX86_PROFILE` environment variable as a profile name or a path to a configuration file.
 
 #### R
 * **Rootfs**: See [What is a rootfs?](./faq.md) in the FAQ. A directory containing the necessary x86/x86-64 libraries and binaries to run your applications and games.

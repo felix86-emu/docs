@@ -34,23 +34,8 @@ sed -i -E 's/^Exec=(.*)$/Exec=felix86 --shell="\1"/' ~/Desktop/steam.desktop
 
 ### Profiles
 
-You can make a Steam game load a specific felix86 profile.
+You can make a Steam game load a specific felix86 profile. See [Steam profiles](./profiles.md#steam-profiles).
 
-Create a file in `~/.config/felix86/profiles/steam/<appid>.toml` where `<appid>` is replaced with the app id of the game.
-
-The app id can be obtained by the Steam store URL of the game. For example, the game Overcooked 2 has the URL `https://store.steampowered.com/app/728880/Overcooked_2/`, so the app id is `728880`.
-
-Inside this file you can set custom configurations. Let's say for example you want to enable TSO, thunking, and reduced precision mode for Overcooked 2.
-You would run `vim ~/.config/felix86/profiles/steam/728880.toml` and write the following:
-```
-[General]
-enabled_thunks = "vk,wl,glx"
-[Performance]
-always_tso = true
-reduced_precision = 1
-```
-
-The next time you run the game through Steam the profile will automatically be loaded. Steam **doesn't need to be restarted**, the game will pick up on the file.
 
 ### Troubleshooting
 

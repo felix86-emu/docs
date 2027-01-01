@@ -16,9 +16,10 @@ nav:
   - For users:
     - Supported devices: users/supported-devices.md
     - Installation guide: users/installation-guide.md
-    - AMDGPU installation guide: users/amdgpu.md
     - Usage guide: users/usage-guide.md
+    - Profiles and configuration: users/profiles.md
     - Steam: users/steam.md
+    - AMDGPU installation guide: users/amdgpu.md
     - Troubleshooting: users/troubleshooting.md
     - Using felix86 without a rootfs: users/no-rootfs.md
     - Uninstalling: users/uninstalling.md

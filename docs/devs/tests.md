@@ -17,13 +17,13 @@ git clone https://github.com/felix86-emu/binary_tests
 cd binary_tests
 ```
 
-You can use the `install_tests.sh` script to download the binary tests:
+You can use the `install-tests.sh` script to download the binary tests:
 ```sh
-./install_tests.sh $(pwd)/binaries
+./install-tests.sh $(pwd)/binaries
 ```
 
-Then to run the tests, temporarily disable binfmt_misc usage and use the `run_tests.sh` script:
+Then to run the tests, temporarily disable binfmt_misc usage and use the `run-tests.sh` script:
 ```sh
 export FELIX86_BINFMT_MISC_INSTALLED=0
-./run_tests.sh /path/to/felix86 $(pwd)/binaries
+./run-tests.sh /path/to/felix86 $(pwd)/binaries
 ```

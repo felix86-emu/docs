@@ -23,13 +23,13 @@ This state is statically allocated in the GPR `gp`. This register is disabled fo
 
 When in JIT code, the current block `rip` is stored in `s11` register, viewed as `p/x $s11`. When not in JIT code, it can be viewed as `p/x ThreadState::Get()->rip`.
 
-Logs for every run are stored in `/tmp`. If felix86 is started with `FELIX86_QUIET` or through `felix86 --shell`, no logs will be generated. You can enter a shell with `felix86 /path/to/rootfs/bin/bash` to enable logging.
+Logs are printed to the terminal. Using `FELIX86_LOG_FILE=1` will also write them to a file in `/tmp`. If felix86 is started with `FELIX86_QUIET` or through `felix86 --shell`, no logs will be generated. You can enter a shell with `felix86 --shell-debug` to enable logging.
 
 ## Useful functions
 
 When built as `RelWithDebInfo`, some functions can be called from gdb to assist with debugging.
 
-The `disassemble(u64)` function can disassemble x86 code at an address. When in JIT code, you can view the disassembly of the current block using `disassemble($gp)`.
+The `disassemble(u64)` function can disassemble x86 code at an address. When in JIT code, you can view the disassembly of the current block using `disassemble($s11)`.
 
 The `print_address(u64)` function can print the symbol, if any, at an address.
 
@@ -42,8 +42,6 @@ The `FELIX86_SLEEP_ERROR=1` environment variable will sleep the thread and print
 The `FELIX86_CAPTURE_SIGSEGV=1` and `FELIX86_CAPTURE_SIGABRT=1` environment variables work similarly. Some applications rely on guest SIGSEGV signals being handled correctly.
 
 The `FELIX86_ABORT_SIGSEGV=1` environment variable will raise a SIGABRT on guest SIGSEGV. This is useful for generating a core dump if core dumps are enabled.
-
-The `FELIX86_ALIGNMENT_CHECK=1` environment variable will insert alignment checks on every atomic instruction to catch unaligned atomics that aren't properly handled.
 
 The `FELIX86_PRINT_SIGNALS` environment variable will print all guest signals.
 

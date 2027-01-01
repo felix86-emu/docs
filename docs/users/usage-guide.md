@@ -77,41 +77,7 @@ Each configuration has a respective environment variable. These can be discovere
 
 ## Profiles
 
-You can set per-game profiles, which are useful for enabling TSO or reduced precision for games that need it, among other options.
-
-If you are running a Steam game, refer to [Steam game profiles](https://felix86.com/docs/users/steam/#profiles).
-
-For non-Steam games and other executables, you can use a toml file in `~/.config/felix86/profiles/executables`.
-
-Let's say you want to enable some options for Celeste and TEKKEN 7 so that they are automatically applied when those executables run.
-
-Create a file called `~/.config/felix86/profiles/executables/my_profiles.toml` and add the settings there. These profiles are parsed in alphabetical order, and the ones that are loaded last override the ones that are loaded first, if multiple profiles target the same executable.
-```
-["Celeste.bin.x86_64"]
-General.enabled_thunks = "glx,vk,wl"
-Performance.unsafe_flags = true
-
-["TekkenGame-Win64-Shipping.exe"]
-General.enabled_thunks = "glx,vk,wl"
-Performance.unsafe_flags = true
-Performance.inaccurate_minmax = true
-```
-Make sure to use the correct executable name. The installer script will add some default profiles in `00-installation-profiles.toml`. 
-
-There's also global profiles. Usage:
-```
-FELIX86_PROFILE=fast felix86 --shell
-```
-
-There's currently the following profiles:    
-
-- `fastest` - Enables all optimizations, may break some games
-- `fast` - Enables many optimizations, may break some games
-- `strict` - Enables only safe optimizations and TSO
-- `strictest` - Disables almost all optimizations
-- `zink` - Enables Vulkan thunking and makes Mesa use Zink
-
-Each of these profiles is a .toml file in `$HOME/.config/felix86/profiles`. Each profile is a partial or full version of the config file, with some configurations changed. You may create new profiles and pass them to `FELIX86_PROFILE` as a name (which will look relative to the profile directory) or as an absolute path.
+You can set options for specific Steam games or executables by using profiles. See [Profiles and configuration](./profiles.md).
 
 ## DXVK
 

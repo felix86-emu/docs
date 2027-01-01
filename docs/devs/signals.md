@@ -89,7 +89,7 @@ Synchronous signals happen due to an instruction. For example, dividing by zero 
 
 ### Considerations
 
-Synchronous signals can't be deferred, they need to be handled immediately, as they happen because of a specific instruction. This gives us an interesting problem. Our `gp` register points to the `rip` at the start of the block (usually, it may point to right after a syscall for reasons mentioned above), so how do we get the `rip` of the actual instruction that faulted?
+Synchronous signals can't be deferred, they need to be handled immediately, as they happen because of a specific instruction. This gives us an interesting problem. Our `s11` register holds the `rip` at the start of the block (usually, it may hold the address right after a syscall for reasons mentioned above), so how do we get the `rip` of the actual instruction that faulted?
 
 ### Current solution
 
@@ -97,7 +97,7 @@ Currently, we use a vector that maps each x86 `rip` to a RISC-V `pc` for each bl
 
 ### Problems
 
-While this allows us to fetch the actual `rip` from the faulting `pc`, it has a memory overhead. Perhaps a better solution would be identifying all possible faulting points and updating the `gp` register right before they happen. However, this could incur a performance penalty. Another possibility would be mapping all possible faulting `pc` values to their `rip` directly. This should have lower memory overhead, at the expense of having to identify all possible faulting locations. Another idea is to compile the block again in temporary memory to figure out exactly how many RISC-V instructions each x86 instruction takes to find the x86 RIP at the point of the faulting instruction.
+While this allows us to fetch the actual `rip` from the faulting `pc`, it has a memory overhead. Perhaps a better solution would be identifying all possible faulting points and updating the `s11` register right before they happen. However, this could incur a performance penalty. Another possibility would be mapping all possible faulting `pc` values to their `rip` directly. This should have lower memory overhead, at the expense of having to identify all possible faulting locations. Another idea is to compile the block again in temporary memory to figure out exactly how many RISC-V instructions each x86 instruction takes to find the x86 RIP at the point of the faulting instruction.
 
 ## Restartable syscalls
 

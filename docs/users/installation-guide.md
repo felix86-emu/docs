@@ -144,9 +144,9 @@ Make sure [your RISC-V device is supported](./supported-devices.md) before insta
     sudo docker build -t "felix86-rootfs" "."
     sudo docker create --name "felix86-rootfs" "felix86-rootfs"
     sudo docker export "felix86-rootfs" | bsdtar -czf - \
-        --exclude=media --exclude=mnt --exclude=root --exclude=srv \
-        --exclude=boot --exclude=home --exclude=run --exclude=proc \
-        --exclude=sys --exclude=dev --exclude=tmp --exclude=.dockerenv \
+        --exclude='^media' --exclude='^mnt' --exclude='^root' --exclude='^srv' \
+        --exclude='^boot' --exclude='^home' --exclude='^run' --exclude='^proc' \
+        --exclude='^sys' --exclude='^dev' --exclude='^tmp' --exclude='^\.dockerenv' \
         @- > "felix86-rootfs.tar.gz"
     sudo docker rm "felix86-rootfs"
     sudo docker rmi "felix86-rootfs"

@@ -26,7 +26,7 @@ sudo bwrap \
   --bind /tmp/felix86-root / \
   --proc /proc \
   --dev /dev \
-  --tmpfs /tmp
+  --tmpfs /tmp \
   --setenv FELIX86_NO_ROOTFS 1 \
   --setenv FELIX86_NO_CONFIG_FILE 1 \
   --setenv FELIX86_BINFMT_MISC_INSTALLED 1 \
