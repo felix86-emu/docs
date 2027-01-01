@@ -100,15 +100,16 @@ Make sure to use the correct executable name. The installer script will add some
 
 There's also global profiles. Usage:
 ```
-FELIX86_PROFILE=extreme felix86 --shell
+FELIX86_PROFILE=fast felix86 --shell
 ```
 
 There's currently the following profiles:    
 
-- `extreme` - Enables all optimizations, may break some games that rely on TSO.
-- `safe` - Enables safe optimizations and TSO mode.
-- `paranoid` - Disable almost all optimizations and enable some slow safety checks.
-- `zink` - Enables Vulkan thunking and Zink usage in Mesa.
+- `fastest` - Enables all optimizations, may break some games
+- `fast` - Enables many optimizations, may break some games
+- `strict` - Enables only safe optimizations and TSO
+- `strictest` - Disables almost all optimizations
+- `zink` - Enables Vulkan thunking and makes Mesa use Zink
 
 Each of these profiles is a .toml file in `$HOME/.config/felix86/profiles`. Each profile is a partial or full version of the config file, with some configurations changed. You may create new profiles and pass them to `FELIX86_PROFILE` as a name (which will look relative to the profile directory) or as an absolute path.
 
