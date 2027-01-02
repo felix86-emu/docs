@@ -4,7 +4,7 @@ title: Troubleshooting
 
 ## Privileged executables don't work
 
-By default since felix86 26.07, binfmt_misc installation through the script is done without the `C` flag. The `C` flag allows for passing the permissions from a privileged executable (like `sudo`) to felix86. If a vulnerability exists in felix86, an attacker could perform privilege escalation by exploiting felix86. This type of attack would require either you or an attacker with access to your computer to run malicious code. 
+By default since felix86 26.07, binfmt_misc installation through the script is done without the `C` flag. The `C` flag allows for passing the permissions from a privileged executable (like `fusermount3`) to felix86. If a vulnerability exists in felix86, an attacker could perform privilege escalation by exploiting felix86. This type of attack would require either you or an attacker with access to your computer to run malicious code. 
 
 If you understand the risk and want to run privileged executables through felix86, you can enable privileged executable execution:
 ```
@@ -15,6 +15,9 @@ Alternatively, if you just want to run a privileged command once, you can enter 
 ```
 sudo felix86 --shell
 ```
+
+Running `sudo` inside the rootfs won't accept your password, as `/etc/shadow` is not copied to the rootfs. Use `sudo felix86 --shell` instead.
+
 
 #### I still have issues running privileged executables
 

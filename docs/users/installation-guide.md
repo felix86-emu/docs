@@ -98,7 +98,7 @@ Make sure [your RISC-V device is supported](./supported-devices.md) before insta
     ```
     Each new compilation needs a reinstallation in binfmt_misc.
 
-    Installing with binfmt-misc-setuid allows running privileged applications, such as `sudo`, through the emulator.
+    Installing with binfmt-misc-setuid allows running privileged applications, such as `fusermount3`, through the emulator.
 
     This has some security implications, see [this troubleshooting entry](./troubleshooting.md#privileged-executables-dont-work) to learn more.
     ```
@@ -168,15 +168,8 @@ Make sure [your RISC-V device is supported](./supported-devices.md) before insta
 
     During rootfs installation, some important files are copied to the rootfs. Currently, these are the following:
     ```
-    /etc/mtab
     /etc/passwd
-    /etc/passwd-
     /etc/group
-    /etc/group-
-    /etc/shadow
-    /etc/shadow-
-    /etc/gshadow
-    /etc/gshadow-
     /etc/hosts
     /etc/hostname
     /etc/timezone
@@ -186,12 +179,11 @@ Make sure [your RISC-V device is supported](./supported-devices.md) before insta
     /etc/subgid
     /etc/machine-id
     /etc/resolv.conf
-    /etc/sudoers
     ```
 
     Copy these to the rootfs while retaining the host permissions.
     ```
-    sudo cp -rp /etc/mtab $ROOTFS/etc/mtab
+    sudo cp -rp /etc/passwd $ROOTFS/etc/passwd
     ```
 
 !!! tip
