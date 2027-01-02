@@ -19,7 +19,7 @@ Make sure [your RISC-V device is supported](./supported-devices.md) before insta
 
         You can also read the script before running it: `curl -fsSL https://install.felix86.com | less`
 
-        Or run it directly from the repository: `bash <(curl -fsSL https://raw.githubusercontent.com/felix86-emu/install/refs/heads/main/index.html)`
+        Or run it directly from the repository: `curl -fsSL https://raw.githubusercontent.com/felix86-emu/install/refs/heads/main/index.html | bash`
 
 
 === "Manual"
@@ -108,7 +108,7 @@ Make sure [your RISC-V device is supported](./supported-devices.md) before insta
     ## Rootfs
     You can download a ready-made rootfs using the installation script.
     ```
-    bash <(curl -fsSL https://install.felix86.com/rootfs.sh)
+    curl -fsSL https://install.felix86.com/rootfs.sh | bash
     ```
     There's many ways to create an x86 rootfs. The felix86 project uses Docker, but you can also use [Debootstrap](https://wiki.debian.org/Debootstrap) or other similar tools.
 

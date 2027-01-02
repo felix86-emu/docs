@@ -173,7 +173,7 @@ It is based on the MangoHud FEX integration.
 
 You can use this script to install it:
 ```shell
-bash <(curl -fsSL https://install.felix86.com/mangohud.sh)
+curl -fsSL https://install.felix86.com/mangohud.sh | bash
 ```
 
 ### Usage

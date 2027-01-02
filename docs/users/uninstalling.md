@@ -6,7 +6,7 @@ To properly uninstall felix86, you need to remove the felix86 binary, the rootfs
 
 The uninstallation script can handle all this for you:
 ```shell
-bash <(curl -fsSL https://install.felix86.com/uninstall.sh)
+curl -fsSL https://install.felix86.com/uninstall.sh | bash
 ```
 
 # Manual uninstallation
